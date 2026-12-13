@@ -31,7 +31,7 @@
       transition: all 0.2s ease-in-out;
     }
     .glass-slot.interactive:hover {
-      border-color: rgba(245, 158, 11, 0.8);
+      border-color: rgba(245, 158, 11, 0.85);
       background: rgba(30, 42, 70, 0.95);
       transform: scale(1.02);
       cursor: pointer;
@@ -42,12 +42,12 @@
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
     }
     .glass-slot.eliminated {
-      opacity: 0.65;
-      filter: grayscale(40%);
+      opacity: 0.72;
+      filter: grayscale(35%);
       border-color: rgba(148, 163, 184, 0.2);
     }
     .poster-thumb {
-      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
       border: 1px solid rgba(212, 175, 55, 0.35);
     }
   </style>
@@ -62,20 +62,20 @@
       </a>
       <div>
         <h1 class="cinzel text-base md:text-lg font-bold tracking-wide text-amber-100 leading-tight">Musical Theater Championship</h1>
-        <p class="text-[10px] text-amber-400/80 font-medium">Semifinal Round &bull; Click to Advance Finalists</p>
+        <p class="text-[10px] text-amber-400/80 font-medium">Championship Final &bull; Click Either Finalist to Crown Champion</p>
       </div>
     </div>
 
     <div class="flex items-center space-x-3">
-      <button onclick="resetSemifinalPicks()" title="Clear Semifinal & Champion picks" class="px-2.5 py-1 bg-red-950/60 hover:bg-red-900 border border-red-500/40 text-red-200 text-xs rounded-lg transition flex items-center gap-1.5">
+      <button onclick="resetChampion()" title="Reset Champion back to TBD" class="px-2.5 py-1 bg-red-950/60 hover:bg-red-900 border border-red-500/40 text-red-200 text-xs rounded-lg transition flex items-center gap-1.5">
         <i class="fa-solid fa-arrow-rotate-right text-[10px]"></i>
-        <span>Reset Picks</span>
+        <span>Reset Champion</span>
       </button>
       <a href="index.html" class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold rounded-lg transition flex items-center gap-1.5">
         <i class="fa-solid fa-layer-group text-xs"></i>
-        <span>Voting Hub</span>
+        <span>Finals Hub</span>
       </a>
-      <button onclick="toggleFullScreen()" class="text-gray-400 hover:text-amber-300 transition p-1">
+      <button onclick="toggleFullScreen()" title="Toggle Fullscreen" class="text-gray-400 hover:text-amber-300 transition p-1">
         <i class="fa-solid fa-expand text-sm"></i>
       </button>
     </div>
@@ -88,11 +88,11 @@
     <div class="grid grid-cols-7 gap-2 text-center cinzel text-xs font-bold text-amber-300/80 uppercase tracking-widest mb-1">
       <div>Round of 16</div>
       <div>Quarterfinals</div>
-      <div class="text-amber-400">Semifinals</div>
+      <div>Semifinals</div>
       <div class="text-amber-300 font-extrabold flex items-center justify-center gap-1.5">
         <i class="fa-solid fa-trophy text-amber-400"></i> Champion
       </div>
-      <div class="text-amber-400">Semifinals</div>
+      <div>Semifinals</div>
       <div>Quarterfinals</div>
       <div>Round of 16</div>
     </div>
@@ -102,62 +102,62 @@
 
       <!-- COL 1: Round of 16 (Left: 8 Shows) -->
       <div class="flex flex-col justify-around h-full space-y-1">
-        <!-- Match 1 -->
+        <!-- Match 1: Hamilton vs Wicked -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/hamiltonposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/hamiltonposter.jpg" alt="Hamilton" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">Hamilton</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/wickedposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/wickedposter.jpg" alt="Wicked" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">Wicked</span>
           </div>
         </div>
 
-        <!-- Match 2 -->
+        <!-- Match 2: Footloose vs The Wiz -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/footlooseposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/footlooseposter.jpg" alt="Footloose" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">Footloose</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/thewizposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/thewizposter.jpg" alt="The Wiz" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">The Wiz</span>
           </div>
         </div>
 
-        <!-- Match 3 -->
+        <!-- Match 3: Hadestown vs Dear Evan Hansen -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/hadestownposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/hadestownposter.jpg" alt="Hadestown" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">Hadestown</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/dearevanhansenposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/dearevanhansenposter.jpg" alt="Dear Evan Hansen" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">Dear Evan Hansen</span>
           </div>
         </div>
 
-        <!-- Match 4 -->
+        <!-- Match 4: In the Heights vs Moulin Rouge! -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/intheheightsposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/intheheightsposter.jpg" alt="In the Heights" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">In the Heights</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/moulinrougeposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/moulinrougeposter.jpg" alt="Moulin Rouge!" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">Moulin Rouge!</span>
           </div>
         </div>
@@ -165,30 +165,30 @@
 
       <!-- COL 2: Quarterfinals (Left: 4 Shows) -->
       <div class="flex flex-col justify-around h-full space-y-4 py-4">
-        <!-- QF Match 1 -->
+        <!-- QF Match 1: Footloose def. Hamilton -->
         <div class="space-y-1">
           <div class="glass-slot eliminated rounded-xl p-2 text-xs md:text-sm font-bold flex items-center gap-2">
-            <img src="images/hamiltonposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/hamiltonposter.jpg" alt="Hamilton" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
             <span class="truncate line-through text-gray-300">Hamilton</span>
           </div>
           <div class="glass-slot winner rounded-xl p-2 text-xs md:text-sm font-bold flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/footlooseposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/footlooseposter.jpg" alt="Footloose" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
               <span class="truncate text-amber-100">Footloose</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
         </div>
 
-        <!-- QF Match 2 -->
+        <!-- QF Match 2: In the Heights def. Hadestown -->
         <div class="space-y-1">
           <div class="glass-slot eliminated rounded-xl p-2 text-xs md:text-sm font-bold flex items-center gap-2">
-            <img src="images/hadestownposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/hadestownposter.jpg" alt="Hadestown" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
             <span class="truncate line-through text-gray-300">Hadestown</span>
           </div>
           <div class="glass-slot winner rounded-xl p-2 text-xs md:text-sm font-bold flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/intheheightsposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/intheheightsposter.jpg" alt="In the Heights" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
               <span class="truncate text-amber-100">In the Heights</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
@@ -196,24 +196,19 @@
         </div>
       </div>
 
-      <!-- COL 3: Semifinals (Left / Semifinal 1 - CLICKABLE) -->
+      <!-- COL 3: Semifinals (Left: Footloose def. In the Heights) -->
       <div class="flex flex-col justify-center h-full space-y-3 py-8">
         <div class="space-y-2">
-          <!-- Footloose -->
-          <div id="semi-slot-1" onclick="selectFinalist('left', 'Footloose')" class="glass-slot interactive winner rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-between">
+          <div class="glass-slot winner rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-between">
             <div class="flex items-center gap-2.5 truncate">
-              <img src="images/footlooseposter.jpg" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/footlooseposter.jpg" alt="Footloose" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
               <span class="text-amber-100 truncate">Footloose</span>
             </div>
-            <i id="semi-check-1" class="fa-solid fa-arrow-right text-amber-400 text-xs ml-1 flex-shrink-0 opacity-60"></i>
+            <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
-          <!-- In the Heights -->
-          <div id="semi-slot-2" onclick="selectFinalist('left', 'In the Heights')" class="glass-slot interactive winner rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-between">
-            <div class="flex items-center gap-2.5 truncate">
-              <img src="images/intheheightsposter.jpg" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
-              <span class="text-amber-100 truncate">In the Heights</span>
-            </div>
-            <i id="semi-check-2" class="fa-solid fa-arrow-right text-amber-400 text-xs ml-1 flex-shrink-0 opacity-60"></i>
+          <div class="glass-slot eliminated rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center gap-2.5">
+            <img src="images/intheheightsposter.jpg" alt="In the Heights" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
+            <span class="text-gray-300 line-through truncate">In the Heights</span>
           </div>
         </div>
       </div>
@@ -227,79 +222,75 @@
           
           <div>
             <h3 class="cinzel text-[20px] font-bold text-amber-300 uppercase tracking-widest leading-none">Champion</h3>
-            <div id="champion-name" class="cinzel text-lg sm:text-xl font-black text-amber-100 min-h-[2.5rem] flex items-center justify-center gap-2 mt-1">
+            <div id="champion-name" class="cinzel text-lg sm:text-xl font-black text-amber-100 min-h-[2.75rem] flex items-center justify-center gap-2 mt-1.5">
+              <img id="champion-img" src="" alt="" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb hidden flex-shrink-0">
               <span id="champion-text">TBD</span>
             </div>
           </div>
 
           <div class="pt-2 border-t border-slate-700/60 flex flex-col gap-2 text-xs md:text-sm">
-            <!-- Finalist Left -->
-            <div id="final-left-slot" onclick="selectChampion('left')" class="glass-slot interactive rounded-lg p-2 font-bold flex items-center justify-center gap-2 min-h-[44px]">
-              <img id="final-left-img" src="" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb hidden flex-shrink-0">
-              <span id="final-left-text" class="text-gray-400 italic">Semifinal 1 Winner</span>
+            <!-- Finalist Left: Footloose -->
+            <div id="final-left-slot" onclick="selectChampion('Footloose')" class="glass-slot interactive winner rounded-lg p-2 font-bold flex items-center justify-center gap-2 min-h-[48px]">
+              <img src="images/footlooseposter.jpg" alt="Footloose" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <span class="text-amber-100 truncate">Footloose</span>
             </div>
             
             <span class="text-amber-500 text-xs font-bold">VS</span>
             
-            <!-- Finalist Right -->
-            <div id="final-right-slot" onclick="selectChampion('right')" class="glass-slot interactive rounded-lg p-2 font-bold flex items-center justify-center gap-2 min-h-[44px]">
-              <img id="final-right-img" src="" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb hidden flex-shrink-0">
-              <span id="final-right-text" class="text-gray-400 italic">Semifinal 2 Winner</span>
+            <!-- Finalist Right: SIX -->
+            <div id="final-right-slot" onclick="selectChampion('SIX')" class="glass-slot interactive winner rounded-lg p-2 font-bold flex items-center justify-center gap-2 min-h-[48px]">
+              <img src="images/sixposter.jpg" alt="SIX" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <span class="text-amber-100 truncate">SIX</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- COL 5: Semifinals (Right / Semifinal 2 - CLICKABLE) -->
+      <!-- COL 5: Semifinals (Right: SIX def. Newsies) -->
       <div class="flex flex-col justify-center h-full space-y-3 py-8">
         <div class="space-y-2">
-          <!-- SIX -->
-          <div id="semi-slot-3" onclick="selectFinalist('right', 'SIX')" class="glass-slot interactive winner rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-between">
-            <i id="semi-check-3" class="fa-solid fa-arrow-left text-amber-400 text-xs mr-1 flex-shrink-0 opacity-60"></i>
+          <div class="glass-slot winner rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-between">
+            <i class="fa-solid fa-check text-amber-400 text-xs mr-1 flex-shrink-0"></i>
             <div class="flex items-center gap-2.5 truncate">
               <span class="text-amber-100 truncate">SIX</span>
-              <img src="images/sixposter.jpg" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/sixposter.jpg" alt="SIX" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
             </div>
           </div>
-          <!-- Newsies -->
-          <div id="semi-slot-4" onclick="selectFinalist('right', 'Newsies')" class="glass-slot interactive winner rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-between">
-            <i id="semi-check-4" class="fa-solid fa-arrow-left text-amber-400 text-xs mr-1 flex-shrink-0 opacity-60"></i>
-            <div class="flex items-center gap-2.5 truncate">
-              <span class="text-amber-100 truncate">Newsies</span>
-              <img src="images/newsiesposter.jpg" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
-            </div>
+          <div class="glass-slot eliminated rounded-xl p-2.5 text-xs md:text-sm font-bold flex items-center justify-end gap-2.5">
+            <span class="text-gray-300 line-through truncate">Newsies</span>
+            <img src="images/newsiesposter.jpg" alt="Newsies" onerror="handleImgError(this)" class="w-9 h-12 rounded object-cover poster-thumb flex-shrink-0">
           </div>
         </div>
       </div>
 
       <!-- COL 6: Quarterfinals (Right: 4 Shows) -->
       <div class="flex flex-col justify-around h-full space-y-4 py-4">
-        <!-- QF Match 3 -->
+        <!-- QF Match 3: SIX def. Shrek the Musical -->
         <div class="space-y-1">
           <div class="glass-slot eliminated rounded-xl p-2 text-xs md:text-sm font-bold flex items-center gap-2">
-            <img src="images/shrekposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/shrekposter.jpg" alt="Shrek the Musical" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
             <span class="truncate line-through text-gray-300">Shrek the Musical</span>
           </div>
           <div class="glass-slot winner rounded-xl p-2 text-xs md:text-sm font-bold flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/sixposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/sixposter.jpg" alt="SIX" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
               <span class="truncate text-amber-100">SIX</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
         </div>
 
-        <!-- QF Match 4 -->
+        <!-- QF Match 4: Newsies def. Les Misérables -->
         <div class="space-y-1">
           <div class="glass-slot winner rounded-xl p-2 text-xs md:text-sm font-bold flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/newsiesposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/newsiesposter.jpg" alt="Newsies" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
               <span class="truncate text-amber-100">Newsies</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-xl p-2 text-xs md:text-sm font-bold flex items-center gap-2">
-            <img src="images/lesmisposter.jpg" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/lesmisposter.jpg" alt="Les Misérables" onerror="handleImgError(this)" class="w-8 h-11 rounded object-cover poster-thumb flex-shrink-0">
             <span class="truncate line-through text-gray-300">Les Misérables</span>
           </div>
         </div>
@@ -307,62 +298,62 @@
 
       <!-- COL 7: Round of 16 (Right: 8 Shows) -->
       <div class="flex flex-col justify-around h-full space-y-1">
-        <!-- Match 5 -->
+        <!-- Match 5: Shrek vs SpongeBob -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/shrekposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/shrekposter.jpg" alt="Shrek" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">Shrek</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/spongebobposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/spongebobposter.jpg" alt="SpongeBob" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">SpongeBob</span>
           </div>
         </div>
 
-        <!-- Match 6 -->
+        <!-- Match 6: SIX vs Legally Blonde -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/sixposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/sixposter.jpg" alt="SIX" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">SIX</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/legallyblondeposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/legallyblondeposter.jpg" alt="Legally Blonde" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">Legally Blonde</span>
           </div>
         </div>
 
-        <!-- Match 7 -->
+        <!-- Match 7: Newsies vs The Lion King -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/newsiesposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/newsiesposter.jpg" alt="Newsies" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">Newsies</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/lionkingposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/lionkingposter.jpg" alt="The Lion King" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">The Lion King</span>
           </div>
         </div>
 
-        <!-- Match 8 -->
+        <!-- Match 8: Les Mis vs Phantom -->
         <div class="space-y-0.5">
           <div class="glass-slot winner rounded-lg p-1.5 text-xs md:text-sm flex items-center justify-between">
             <div class="flex items-center gap-2 truncate">
-              <img src="images/lesmisposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+              <img src="images/lesmisposter.jpg" alt="Les Mis" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
               <span class="font-bold text-amber-100 truncate">Les Mis</span>
             </div>
             <i class="fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0"></i>
           </div>
           <div class="glass-slot eliminated rounded-lg p-1.5 text-xs md:text-sm flex items-center gap-2">
-            <img src="images/phantomposter.jpg" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
+            <img src="images/phantomposter.jpg" alt="Phantom" onerror="handleImgError(this)" class="w-7 h-10 rounded object-cover poster-thumb flex-shrink-0">
             <span class="text-gray-300 line-through truncate">Phantom</span>
           </div>
         </div>
@@ -374,153 +365,73 @@
 
   <!-- Footer -->
   <footer class="w-full bg-[#080d1a]/95 border-t border-amber-500/20 px-4 py-1.5 flex items-center justify-between text-[11px] text-gray-400 flex-shrink-0">
-    <div>Musical Bracket Championship &bull; Live Tournament Tree</div>
-    <div class="text-amber-400/80">Interactive Semifinals Mode</div>
+    <div>Musical Bracket Championship &bull; Tournament Tree</div>
+    <div class="text-amber-400/80">Championship Final: Footloose vs. SIX</div>
   </footer>
 
-  <!-- State & Dynamic Interaction Script -->
+  <!-- Hardcoded Results + Live Final Click -->
   <script>
+    const officialBracketData = {
+      semi1: "Footloose",
+      semi2: "In the Heights",
+      semi3: "SIX",
+      semi4: "Newsies",
+      finalLeft: "Footloose",
+      finalRight: "SIX",
+      champion: "" // Hardcode "Footloose" or "SIX" here once voting wraps
+    };
+
     const posterMap = {
       "Footloose": "images/footlooseposter.jpg",
-      "In the Heights": "images/intheheightsposter.jpg",
-      "SIX": "images/sixposter.jpg",
-      "Newsies": "images/newsiesposter.jpg"
+      "SIX": "images/sixposter.jpg"
     };
 
-    let picks = JSON.parse(localStorage.getItem('bracket_semifinal_picks')) || {
-      finalLeft: "Footloose",
-      finalRight: "",
-      champion: ""
-    };
+    let activeChampion =
+      officialBracketData.champion ||
+      localStorage.getItem('bracket_champion_pick') ||
+      "";
 
-    function savePicks() {
-      localStorage.setItem('bracket_semifinal_picks', JSON.stringify(picks));
+    function selectChampion(name) {
+      activeChampion = name;
+      localStorage.setItem('bracket_champion_pick', name);
+      renderChampion();
     }
 
-    function selectFinalist(side, name) {
-      if (side === 'left') {
-        picks.finalLeft = name;
-        if (picks.champion && picks.champion !== picks.finalLeft && picks.champion !== picks.finalRight) {
-          picks.champion = "";
-        }
-      } else if (side === 'right') {
-        picks.finalRight = name;
-        if (picks.champion && picks.champion !== picks.finalLeft && picks.champion !== picks.finalRight) {
-          picks.champion = "";
-        }
+    function resetChampion() {
+      if (confirm("Reset the Champion back to TBD?")) {
+        activeChampion = officialBracketData.champion || "";
+        localStorage.removeItem('bracket_champion_pick');
+        renderChampion();
       }
-      savePicks();
-      renderInteractivePicks();
     }
 
-    function selectChampion(side) {
-      const chosen = side === 'left' ? picks.finalLeft : picks.finalRight;
-      if (!chosen) return;
-      picks.champion = chosen;
-      savePicks();
-      renderInteractivePicks();
-    }
-
-    function renderInteractivePicks() {
-      // Semifinal 1 (Left) visual feedback
-      const slot1 = document.getElementById('semi-slot-1');
-      const slot2 = document.getElementById('semi-slot-2');
-      const icon1 = document.getElementById('semi-check-1');
-      const icon2 = document.getElementById('semi-check-2');
-
-      slot1.classList.remove('eliminated');
-      slot2.classList.remove('eliminated');
-      icon1.className = "fa-solid fa-arrow-right text-amber-400 text-xs ml-1 flex-shrink-0 opacity-60";
-      icon2.className = "fa-solid fa-arrow-right text-amber-400 text-xs ml-1 flex-shrink-0 opacity-60";
-
-      if (picks.finalLeft === 'Footloose') {
-        slot2.classList.add('eliminated');
-        icon1.className = "fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0";
-      } else if (picks.finalLeft === 'In the Heights') {
-        slot1.classList.add('eliminated');
-        icon2.className = "fa-solid fa-check text-amber-400 text-xs ml-1 flex-shrink-0";
-      }
-
-      // Semifinal 2 (Right) visual feedback
-      const slot3 = document.getElementById('semi-slot-3');
-      const slot4 = document.getElementById('semi-slot-4');
-      const icon3 = document.getElementById('semi-check-3');
-      const icon4 = document.getElementById('semi-check-4');
-
-      slot3.classList.remove('eliminated');
-      slot4.classList.remove('eliminated');
-      icon3.className = "fa-solid fa-arrow-left text-amber-400 text-xs mr-1 flex-shrink-0 opacity-60";
-      icon4.className = "fa-solid fa-arrow-left text-amber-400 text-xs mr-1 flex-shrink-0 opacity-60";
-
-      if (picks.finalRight === 'SIX') {
-        slot4.classList.add('eliminated');
-        icon3.className = "fa-solid fa-check text-amber-400 text-xs mr-1 flex-shrink-0";
-      } else if (picks.finalRight === 'Newsies') {
-        slot3.classList.add('eliminated');
-        icon4.className = "fa-solid fa-check text-amber-400 text-xs mr-1 flex-shrink-0";
-      }
-
-      // Centerpiece Finalists Slots
-      const leftText = document.getElementById('final-left-text');
-      const leftImg = document.getElementById('final-left-img');
+    function renderChampion() {
+      const champText = document.getElementById('champion-text');
+      const champImg = document.getElementById('champion-img');
+      const champBox = document.getElementById('champion-name');
       const leftSlot = document.getElementById('final-left-slot');
-
-      if (picks.finalLeft) {
-        leftText.innerText = picks.finalLeft;
-        leftText.classList.remove('text-gray-400', 'italic');
-        leftText.classList.add('text-amber-100');
-        leftImg.src = posterMap[picks.finalLeft] || '';
-        leftImg.classList.remove('hidden');
-        leftSlot.classList.add('winner');
-      } else {
-        leftText.innerText = "Semifinal 1 Winner";
-        leftText.classList.add('text-gray-400', 'italic');
-        leftText.classList.remove('text-amber-100');
-        leftImg.classList.add('hidden');
-        leftSlot.classList.remove('winner');
-      }
-
-      const rightText = document.getElementById('final-right-text');
-      const rightImg = document.getElementById('final-right-img');
       const rightSlot = document.getElementById('final-right-slot');
 
-      if (picks.finalRight) {
-        rightText.innerText = picks.finalRight;
-        rightText.classList.remove('text-gray-400', 'italic');
-        rightText.classList.add('text-amber-100');
-        rightImg.src = posterMap[picks.finalRight] || '';
-        rightImg.classList.remove('hidden');
-        rightSlot.classList.add('winner');
-      } else {
-        rightText.innerText = "Semifinal 2 Winner";
-        rightText.classList.add('text-gray-400', 'italic');
-        rightText.classList.remove('text-amber-100');
-        rightImg.classList.add('hidden');
-        rightSlot.classList.remove('winner');
-      }
+      leftSlot.classList.remove('eliminated');
+      rightSlot.classList.remove('eliminated');
 
-      // Champion Podium
-      const champText = document.getElementById('champion-text');
-      const champBox = document.getElementById('champion-name');
-
-      if (picks.champion) {
-        champText.innerText = picks.champion;
+      if (activeChampion) {
+        champText.innerText = activeChampion;
         champBox.classList.add('text-amber-300', 'drop-shadow-[0_0_12px_rgba(245,158,11,0.9)]');
+        if (posterMap[activeChampion]) {
+          champImg.src = posterMap[activeChampion];
+          champImg.alt = activeChampion;
+          champImg.classList.remove('hidden');
+        }
+        if (activeChampion === "Footloose") {
+          rightSlot.classList.add('eliminated');
+        } else if (activeChampion === "SIX") {
+          leftSlot.classList.add('eliminated');
+        }
       } else {
         champText.innerText = "TBD";
+        champImg.classList.add('hidden');
         champBox.classList.remove('text-amber-300', 'drop-shadow-[0_0_12px_rgba(245,158,11,0.9)]');
-      }
-    }
-
-    function resetSemifinalPicks() {
-      if (confirm("Reset the Semifinal and Championship picks back to TBD?")) {
-        picks = {
-          finalLeft: "",
-          finalRight: "",
-          champion: ""
-        };
-        savePicks();
-        renderInteractivePicks();
       }
     }
 
@@ -537,7 +448,7 @@
       }
     }
 
-    window.onload = renderInteractivePicks;
+    window.onload = renderChampion;
   </script>
 </body>
 </html>
